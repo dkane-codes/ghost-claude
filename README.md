@@ -10,10 +10,34 @@ forwarding, no cloud, your code never leaves your machine.
 - Node 20 or newer on the host
 - [Claude Code](https://docs.claude.com/claude-code) installed and signed in
   on the host — `claude --version` should work. Ghost Claude reuses that auth.
-- [Tailscale](https://tailscale.com) on the host **and** on your phone, both
-  signed in to the same account
+- A [Tailscale](https://tailscale.com) account (free), installed on the host
+  and on your phone
 
-## Install
+## Set up Tailscale
+
+Tailscale is a free private network that lets your phone talk directly to
+your laptop. Nothing gets exposed to the public internet.
+
+1. **Sign up** at [tailscale.com](https://tailscale.com) — free for personal
+   use, sign in with Google/GitHub/etc.
+2. **Install on the host:**
+   - macOS: download the app from the website (or `brew install --cask tailscale`)
+   - Windows: download the installer from the website
+   - Linux: `curl -fsSL https://tailscale.com/install.sh | sh`, then
+     `sudo tailscale up`
+3. **Install on your phone** from the iOS App Store or Google Play Store, and
+   sign in with the same account.
+4. **Check it worked.** On the host, run `tailscale status`. You should see
+   your phone listed.
+5. **Note the host's name** — the first column of `tailscale status` for the
+   host machine, something like `your-laptop.tail-xxxx.ts.net`. You'll use
+   this URL on your phone later.
+
+If MagicDNS isn't already on, enable it at
+[login.tailscale.com/admin/dns](https://login.tailscale.com/admin/dns) — that's
+what gives the host a friendly hostname instead of a raw IP.
+
+## Install Ghost Claude
 
 On the host:
 
@@ -61,12 +85,10 @@ want it to auto-restart.
 
 ## Use it from your phone
 
-1. On the host: `tailscale status` — note the host's magic DNS name
-   (something like `your-laptop.tail-xxxx.ts.net`).
-2. On your phone: same Tailscale account, connected.
-3. In iOS Safari (or Android Chrome), open
-   `http://<that-magic-dns-name>:3000`.
-4. Share → **Add to Home Screen**. It launches full-screen as a PWA.
+1. Make sure Tailscale is connected on your phone.
+2. Open `http://<your-host-name>:3000` in iOS Safari or Android Chrome
+   (the host name from the Tailscale step above).
+3. Share → **Add to Home Screen**. It launches full-screen as a PWA.
 
 That's it. Tap the icon, type a prompt, watch Claude work.
 
