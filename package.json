@@ -1,0 +1,17 @@
+{
+  "name": "ghost-claude",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Remote Claude Code interface — control Claude Code on the home PC from your phone over Tailscale",
+  "workspaces": [
+    "web",
+    "server"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=@ghost-claude/web",
+    "dev:server": "npm run dev --workspace=@ghost-claude/server",
+    "build:web": "npm run build --workspace=@ghost-claude/web",
+    "build:server": "npm run build --workspace=@ghost-claude/server",
+    "start": "npm run build:web && npm run start --workspace=@ghost-claude/server"
+  }
+}

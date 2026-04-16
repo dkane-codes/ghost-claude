@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+node_modules
+dist
+web/dist
+.vite
+*.log
+.DS_Store
