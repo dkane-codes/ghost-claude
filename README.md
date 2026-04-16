@@ -37,9 +37,31 @@ If MagicDNS isn't already on, enable it at
 [login.tailscale.com/admin/dns](https://login.tailscale.com/admin/dns) — that's
 what gives the host a friendly hostname instead of a raw IP.
 
-## Install Ghost Claude
+## Install Ghost Claude — the easy way
 
-On the host:
+Since you're already running Claude Code, the project ships a setup wizard
+as a slash command. It checks your prereqs, installs deps, generates the
+shared secret, writes both env files, optionally configures `WORKING_DIRS`,
+and (if you want) builds and starts the server for you.
+
+```sh
+git clone https://github.com/dkane-codes/ghost-claude.git
+cd ghost-claude
+claude
+```
+
+Then in Claude Code, type:
+
+```
+/ghost-claude-setup
+```
+
+Follow the prompts. Skip ahead to **[Use it from your phone](#use-it-from-your-phone)**
+when it finishes.
+
+## Install Ghost Claude — manually
+
+If you'd rather do it by hand, here are the same steps:
 
 ```sh
 git clone https://github.com/dkane-codes/ghost-claude.git
@@ -68,8 +90,6 @@ WORKING_DIRS=/path/to/project-a:Project A,/path/to/project-b:Project B
 
 If you skip this, Claude runs in whatever directory you started the server
 from. Multiple entries show up as a directory picker in the UI.
-
-## Run it
 
 Build once, then start the server:
 
